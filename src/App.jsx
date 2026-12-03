@@ -4,22 +4,45 @@ const MEMORIES = [
   {
     src: '/memories/little-bears.png',
     alt: 'Two cute chibi bear avatars in Roblox standing side by side with a speech bubble saying saw mwah',
-    caption: 'us being two little bears, obviously',
+    caption: 'us being two baby bears',
   },
   {
     src: '/memories/fishing-together.png',
     alt: 'Two Roblox avatars fishing together by the water with a frog named Tater nearby',
-    caption: 'fishing, yapping, and hanging out with Tater',
+    caption: '',
   },
   {
     src: '/memories/city-nights.png',
     alt: 'Two Roblox avatars together on a neon-lit city crosswalk at night',
-    caption: 'late-night Roblox walks in the neon city',
+    caption: '',
   },
   {
     src: '/memories/scrapbook-collage.jpg',
     alt: 'A pink scrapbook collage of Tanaya smiling and cute Roblox moments together',
     caption: 'little pieces of you that make everything brighter',
+  },
+];
+
+const VIDEO_MEMORIES = [
+  {
+    src: '/memories/marriage.mp4',
+    caption: 'our little Roblox wedding 💍',
+    ariaLabel: 'Video of us roleplaying getting married in Roblox',
+  },
+  {
+    src: '/memories/dandiya.mp4',
+    caption: 'dandiya nights with you',
+    ariaLabel: 'Video of us playing dandiya together in Roblox',
+  },
+  {
+    src: '/memories/garba.mp4',
+    caption: 'garba together (best partner ever)',
+    ariaLabel: 'Video of us doing garba together in Roblox',
+  },
+  {
+    src: '/memories/bike-riding.mp4',
+    caption: 'just us two, out for a bike ride',
+    ariaLabel: 'Video of us riding a bike together in Roblox',
   },
 ];
 
@@ -215,7 +238,23 @@ export default function App() {
               <div className="memory-photo-wrap">
                 <img className="memory-photo" src={memory.src} alt={memory.alt} loading="lazy" />
               </div>
-              <figcaption className="memory-caption">{memory.caption}</figcaption>
+              {memory.caption && <figcaption className="memory-caption">{memory.caption}</figcaption>}
+            </figure>
+          ))}
+          {VIDEO_MEMORIES.map((video) => (
+            <figure className="memory-card" key={video.src}>
+              <span className="memory-tape" aria-hidden="true" />
+              <div className="memory-photo-wrap">
+                <video
+                  className="memory-photo"
+                  src={video.src}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  aria-label={video.ariaLabel}
+                />
+              </div>
+              <figcaption className="memory-caption">{video.caption}</figcaption>
             </figure>
           ))}
         </div>
